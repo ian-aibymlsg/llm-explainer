@@ -37,21 +37,28 @@
     </script>
     <style>
         body {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        html.dark body {
             background-color: #080C14;
             color: #F3F4F6;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
         }
-        .glow-purple { box-shadow: 0 0 20px rgba(139, 92, 246, 0.15); }
-        .glow-blue { box-shadow: 0 0 20px rgba(59, 130, 246, 0.15); }
-        .glow-teal { box-shadow: 0 0 20px rgba(20, 184, 166, 0.15); }
-        .glow-pink { box-shadow: 0 0 20px rgba(236, 72, 153, 0.15); }
+        html:not(.dark) body {
+            background-color: #F3F4F6;
+            color: #1F2937;
+        }
+        
+        .glow-purple { box-shadow: 0 0 20px rgba(139, 92, 246, 0.12); }
+        .glow-blue { box-shadow: 0 0 20px rgba(59, 130, 246, 0.12); }
+        .glow-teal { box-shadow: 0 0 20px rgba(20, 184, 166, 0.12); }
+        .glow-pink { box-shadow: 0 0 20px rgba(236, 72, 153, 0.12); }
         
         /* Smooth Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #0B0F19; }
-        ::-webkit-scrollbar-thumb { background: #1F2937; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #374151; }
+        html.dark ::-webkit-scrollbar-track { background: #0B0F19; }
+        html:not(.dark) ::-webkit-scrollbar-track { background: #E5E7EB; }
+        html.dark ::-webkit-scrollbar-thumb { background: #1F2937; border-radius: 4px; }
+        html:not(.dark) ::-webkit-scrollbar-thumb { background: #9CA3AF; border-radius: 4px; }
 
         /* Animation Keyframes */
         @keyframes pulse-slow {
@@ -66,32 +73,37 @@
 <body class="min-h-screen relative selection:bg-brand-purple selection:text-white">
 
     <!-- Glowing Background Elements -->
-    <div class="absolute top-10 left-10 w-96 h-96 bg-brand-purple/10 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
-    <div class="absolute top-[40%] right-10 w-96 h-96 bg-brand-blue/10 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" style="animation-delay: 2s;"></div>
-    <div class="absolute bottom-10 left-[20%] w-[500px] h-[500px] bg-brand-pink/5 rounded-full blur-[150px] pointer-events-none animate-pulse-slow" style="animation-delay: 4s;"></div>
+    <div class="absolute top-10 left-10 w-96 h-96 dark:bg-brand-purple/10 bg-brand-purple/5 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
+    <div class="absolute top-[40%] right-10 w-96 h-96 dark:bg-brand-blue/10 bg-brand-blue/5 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-10 left-[20%] w-[500px] h-[500px] dark:bg-brand-pink/5 bg-brand-pink/5 rounded-full blur-[150px] pointer-events-none animate-pulse-slow" style="animation-delay: 4s;"></div>
 
     <!-- Navigation Header -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-brand-dark/80 border-b border-gray-800/80 transition-all">
+    <header class="sticky top-0 z-50 backdrop-blur-md dark:bg-brand-dark/80 bg-white/80 dark:border-b dark:border-gray-800/80 border-b border-gray-200 transition-all">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-purple via-brand-blue to-brand-teal flex items-center justify-center shadow-lg shadow-brand-purple/20">
                     <i class="fa-solid fa-brain text-white text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-gray-400 tracking-tight">LLM Core Architect</h1>
+                    <h1 class="font-extrabold text-transparent bg-clip-text bg-gradient-to-r dark:from-white from-gray-900 dark:via-gray-100 via-gray-700 dark:to-gray-400 to-gray-500 tracking-tight">LLM Core Architect</h1>
                     <p class="text-[10px] text-brand-teal font-mono tracking-widest uppercase">Interactive Simulator</p>
                 </div>
             </div>
             
             <!-- Desk Nav -->
             <nav class="hidden md:flex items-center space-x-1">
-                <a href="#tokenization" class="px-4 py-2 text-sm text-gray-300 hover:text-white font-medium transition rounded-lg hover:bg-gray-800/50">1. Tokenization</a>
-                <a href="#embedding" class="px-4 py-2 text-sm text-gray-300 hover:text-white font-medium transition rounded-lg hover:bg-gray-800/50">2. Embedding</a>
-                <a href="#attention" class="px-4 py-2 text-sm text-gray-300 hover:text-white font-medium transition rounded-lg hover:bg-gray-800/50">3. Attention</a>
-                <a href="#prediction" class="px-4 py-2 text-sm text-gray-300 hover:text-white font-medium transition rounded-lg hover:bg-gray-800/50">4. Prediction</a>
+                <a href="#tokenization" class="px-4 py-2 text-sm dark:text-gray-300 text-gray-600 hover:text-brand-purple dark:hover:text-white font-medium transition rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800/50">1. Tokenization</a>
+                <a href="#embedding" class="px-4 py-2 text-sm dark:text-gray-300 text-gray-600 hover:text-brand-purple dark:hover:text-white font-medium transition rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800/50">2. Embedding</a>
+                <a href="#attention" class="px-4 py-2 text-sm dark:text-gray-300 text-gray-600 hover:text-brand-purple dark:hover:text-white font-medium transition rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800/50">3. Attention</a>
+                <a href="#prediction" class="px-4 py-2 text-sm dark:text-gray-300 text-gray-600 hover:text-brand-purple dark:hover:text-white font-medium transition rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800/50">4. Prediction</a>
             </nav>
 
-            <div class="flex items-center space-x-3">
+            <div class="flex items-center space-x-4">
+                <!-- Theme Toggle Button -->
+                <button onclick="toggleTheme()" id="theme-toggle-btn" class="w-10 h-10 rounded-xl dark:bg-gray-800/50 bg-gray-100 hover:bg-gray-200 dark:hover:bg-gray-800 text-brand-purple dark:text-amber-400 flex items-center justify-center transition border dark:border-gray-700/50 border-gray-200 shadow-sm" title="Toggle Light/Dark Theme">
+                    <i id="theme-toggle-icon" class="fa-solid fa-sun text-lg animate-spin-slow"></i>
+                </button>
+
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-purple/20 text-brand-purple border border-brand-purple/30">
                     <span class="w-1.5 h-1.5 mr-1.5 bg-brand-purple rounded-full animate-ping"></span>
                     Interactive Lab
@@ -105,14 +117,14 @@
         
         <!-- Hero Section -->
         <section class="text-center mb-16 max-w-3xl mx-auto">
-            <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+            <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight dark:text-white text-gray-900 mb-6 leading-tight">
                 How Do Large Language Models <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple via-brand-blue to-brand-teal">Actually Work?</span>
             </h2>
-            <p class="text-gray-400 text-lg leading-relaxed">
+            <p class="dark:text-gray-400 text-gray-600 text-lg leading-relaxed">
                 Step inside the neural network. Large Language Models process and generate text using four foundational pillars. Click and interact with each section to understand the science behind AI.
             </p>
             <div class="mt-8 flex justify-center gap-4 flex-wrap">
-                <a href="#tokenization" class="px-5 py-2.5 bg-gradient-to-r from-brand-purple to-purple-700 hover:from-purple-600 hover:to-purple-800 rounded-xl font-semibold text-sm transition shadow-lg shadow-brand-purple/20 flex items-center gap-2">
+                <a href="#tokenization" class="px-5 py-2.5 bg-gradient-to-r from-brand-purple to-purple-700 hover:from-purple-600 hover:to-purple-800 rounded-xl font-semibold text-sm transition shadow-lg shadow-brand-purple/20 flex items-center gap-2 text-white">
                     Start Exploring <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>
@@ -120,17 +132,17 @@
 
         <!-- Section 1: Tokenization -->
         <section id="tokenization" class="scroll-mt-20 mb-16">
-            <div class="bg-brand-card/75 backdrop-blur-md rounded-3xl border border-gray-800 overflow-hidden glow-purple">
+            <div class="dark:bg-brand-card/75 bg-white backdrop-blur-md rounded-3xl border dark:border-gray-800 border-gray-200 overflow-hidden glow-purple">
                 <!-- Section Header -->
-                <div class="p-6 md:p-8 border-b border-gray-800 bg-gradient-to-r from-brand-purple/10 to-transparent flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="p-6 md:p-8 border-b dark:border-gray-800 border-gray-200 bg-gradient-to-r from-brand-purple/10 to-transparent flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="flex items-start gap-4">
                         <div class="w-12 h-12 rounded-2xl bg-brand-purple/20 flex items-center justify-center text-brand-purple shrink-0">
                             <i class="fa-solid fa-scissors text-xl"></i>
                         </div>
                         <div>
                             <span class="text-xs text-brand-purple uppercase tracking-widest font-mono font-bold">Step 1</span>
-                            <h3 class="text-2xl font-bold text-white">Tokenization</h3>
-                            <p class="text-gray-400 text-sm mt-1">Computers do not understand letters or words. They understand numbers. Tokenization splits text into atomic chunks (tokens) and assigns each a unique numerical ID.</p>
+                            <h3 class="text-2xl font-bold dark:text-white text-gray-900">Tokenization</h3>
+                            <p class="dark:text-gray-400 text-gray-600 text-sm mt-1">Computers do not understand letters or words. They understand numbers. Tokenization splits text into atomic chunks (tokens) and assigns each a unique numerical ID.</p>
                         </div>
                     </div>
                 </div>
@@ -140,16 +152,16 @@
                     <!-- Left: Explanation and controls -->
                     <div class="lg:col-span-5 flex flex-col justify-between">
                         <div>
-                            <h4 class="text-white font-semibold mb-3 flex items-center gap-2">
+                            <h4 class="dark:text-white text-gray-900 font-semibold mb-3 flex items-center gap-2">
                                 <i class="fa-solid fa-circle-question text-brand-purple"></i> Why subwords?
                             </h4>
-                            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                            <p class="dark:text-gray-300 text-gray-600 text-sm leading-relaxed mb-6">
                                 Standard word tokenization struggles with typos, punctuation, and rare words. Models like GPT-4 use <span class="text-brand-purple font-semibold">Byte-Pair Encoding (BPE)</span>. BPE splits text dynamically into common chunks, prefixing spaces with special characters (like <code>Ġ</code> or <code>_</code>) to track word bounds.
                             </p>
 
-                            <div class="bg-gray-900/60 rounded-xl p-4 border border-gray-800 mb-6">
+                            <div class="dark:bg-gray-900/60 bg-gray-50 rounded-xl p-4 border dark:border-gray-800 border-gray-200 mb-6">
                                 <label class="block text-xs font-mono text-brand-purple uppercase tracking-wider mb-2">Tokenization Rules Applied:</label>
-                                <ul class="space-y-1.5 text-xs text-gray-400">
+                                <ul class="space-y-1.5 text-xs dark:text-gray-400 text-gray-500">
                                     <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-purple text-[10px]"></i> Case-sensitive splitting</li>
                                     <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-purple text-[10px]"></i> Space character tracked (colored boxes)</li>
                                     <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-purple text-[10px]"></i> Assigning corresponding Vocabulary IDs</li>
@@ -159,10 +171,10 @@
 
                         <!-- User Input Interactive -->
                         <div>
-                            <label for="tok-input" class="block text-sm font-semibold text-white mb-2">Try Your Own Text:</label>
+                            <label for="tok-input" class="block text-sm font-semibold dark:text-white text-gray-900 mb-2">Try Your Own Text:</label>
                             <div class="relative">
-                                <textarea id="tok-input" rows="3" class="w-full bg-gray-900/80 border border-gray-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-purple focus:ring-1 focus:ring-brand-purple text-gray-200" placeholder="Type here to watch it slice into tokens in real-time...">Artificial intelligence and neural networks are fascinating!</textarea>
-                                <button onclick="resetTokenDemo()" class="absolute bottom-3 right-3 text-xs bg-gray-800 text-gray-400 hover:text-white px-2.5 py-1 rounded border border-gray-700 hover:border-gray-600 transition">
+                                <textarea id="tok-input" rows="3" class="w-full dark:bg-gray-900/80 bg-white border dark:border-gray-700 border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-purple focus:ring-1 focus:ring-brand-purple dark:text-gray-200 text-gray-800" placeholder="Type here to watch it slice into tokens in real-time...">Artificial intelligence and neural networks are fascinating!</textarea>
+                                <button onclick="resetTokenDemo()" class="absolute bottom-3 right-3 text-xs dark:bg-gray-800 bg-gray-100 dark:text-gray-400 text-gray-500 hover:text-gray-800 dark:hover:text-white px-2.5 py-1 rounded border dark:border-gray-700 border-gray-300 hover:border-gray-400 dark:hover:border-gray-600 transition">
                                     Reset
                                 </button>
                             </div>
@@ -170,35 +182,35 @@
                     </div>
 
                     <!-- Right: Visualizer Workspace -->
-                    <div class="lg:col-span-7 bg-brand-dark/60 rounded-2xl border border-gray-800 p-6 flex flex-col justify-between">
+                    <div class="lg:col-span-7 dark:bg-brand-dark/60 bg-gray-50/50 rounded-2xl border dark:border-gray-800 border-gray-200 p-6 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between mb-4 border-b border-gray-800 pb-3">
-                                <span class="text-xs text-gray-400 font-mono uppercase tracking-wide">Interactive Canvas & Output</span>
+                            <div class="flex items-center justify-between mb-4 border-b dark:border-gray-800 border-gray-200 pb-3">
+                                <span class="text-xs dark:text-gray-400 text-gray-500 font-mono uppercase tracking-wide">Interactive Canvas & Output</span>
                                 <div class="flex items-center gap-4 text-xs">
-                                    <span class="text-gray-400">Tokens: <strong id="tok-count" class="text-brand-purple font-bold">10</strong></span>
-                                    <span class="text-gray-400">Characters: <strong id="char-count" class="text-brand-purple font-bold">57</strong></span>
+                                    <span class="dark:text-gray-400 text-gray-500">Tokens: <strong id="tok-count" class="text-brand-purple font-bold">10</strong></span>
+                                    <span class="dark:text-gray-400 text-gray-500">Characters: <strong id="char-count" class="text-brand-purple font-bold">57</strong></span>
                                 </div>
                             </div>
 
                             <!-- Live Colored Tokens Container -->
                             <div class="mb-6">
-                                <p class="text-xs text-gray-400 font-mono mb-2">1. Visual Chunks (Words & Subwords):</p>
-                                <div id="tok-visual-container" class="flex flex-wrap gap-2 min-h-[80px] p-3 bg-gray-900/40 rounded-xl border border-gray-800/80">
+                                <p class="text-xs dark:text-gray-400 text-gray-500 font-mono mb-2">1. Visual Chunks (Words & Subwords):</p>
+                                <div id="tok-visual-container" class="flex flex-wrap gap-2 min-h-[80px] p-3 dark:bg-gray-900/40 bg-gray-100 rounded-xl border dark:border-gray-800/80 border-gray-200">
                                     <!-- Dynamic Token Badges Inserted Here -->
                                 </div>
                             </div>
 
                             <!-- Vector IDs mapping -->
                             <div>
-                                <p class="text-xs text-gray-400 font-mono mb-2">2. Translated Token IDs Array (Model Input):</p>
-                                <div id="tok-ids-container" class="font-mono text-xs bg-gray-950 p-4 rounded-xl border border-gray-800 min-h-[50px] flex flex-wrap gap-1.5 items-center">
+                                <p class="text-xs dark:text-gray-400 text-gray-500 font-mono mb-2">2. Translated Token IDs Array (Model Input):</p>
+                                <div id="tok-ids-container" class="font-mono text-xs dark:bg-gray-950 bg-gray-100 p-4 rounded-xl border dark:border-gray-800 border-gray-200 min-h-[50px] flex flex-wrap gap-1.5 items-center">
                                     <!-- Dynamic Token IDs -->
                                 </div>
                             </div>
                         </div>
 
                         <!-- Technical Deep Dive Callout -->
-                        <div class="mt-6 pt-4 border-t border-gray-800/80 flex items-center justify-between text-xs text-gray-500">
+                        <div class="mt-6 pt-4 border-t dark:border-gray-800/80 border-gray-200 flex items-center justify-between text-xs dark:text-gray-500 text-gray-400">
                             <span>Vocab Size: 50,257 (GPT-2 Style Setup)</span>
                             <span class="hover:text-brand-purple cursor-help transition" title="The vocabulary acts as a huge lookup table. The token ID represents the row index in the embedding matrix."><i class="fa-solid fa-circle-info"></i> How is vocabulary built?</span>
                         </div>
@@ -209,17 +221,17 @@
 
         <!-- Section 2: Embeddings -->
         <section id="embedding" class="scroll-mt-20 mb-16">
-            <div class="bg-brand-card/75 backdrop-blur-md rounded-3xl border border-gray-800 overflow-hidden glow-blue">
+            <div class="dark:bg-brand-card/75 bg-white backdrop-blur-md rounded-3xl border dark:border-gray-800 border-gray-200 overflow-hidden glow-blue">
                 <!-- Section Header -->
-                <div class="p-6 md:p-8 border-b border-gray-800 bg-gradient-to-r from-brand-blue/10 to-transparent flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="p-6 md:p-8 border-b dark:border-gray-800 border-gray-200 bg-gradient-to-r from-brand-blue/10 to-transparent flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="flex items-start gap-4">
                         <div class="w-12 h-12 rounded-2xl bg-brand-blue/20 flex items-center justify-center text-brand-blue shrink-0">
                             <i class="fa-solid fa-cube text-xl"></i>
                         </div>
                         <div>
                             <span class="text-xs text-brand-blue uppercase tracking-widest font-mono font-bold">Step 2</span>
-                            <h3 class="text-2xl font-bold text-white">Embeddings & Vector Space</h3>
-                            <p class="text-gray-400 text-sm mt-1">Once tokens have IDs, the model converts them into rich mathematical vectors. Tokens with similar semantic meanings are placed closer together in this space.</p>
+                            <h3 class="text-2xl font-bold dark:text-white text-gray-900">Embeddings & Vector Space</h3>
+                            <p class="dark:text-gray-400 text-gray-600 text-sm mt-1">Once tokens have IDs, the model converts them into rich mathematical vectors. Tokens with similar semantic meanings are placed closer together in this space.</p>
                         </div>
                     </div>
                 </div>
@@ -229,31 +241,31 @@
                     <!-- Left: Semantic Vector Sandbox -->
                     <div class="lg:col-span-5 flex flex-col justify-between">
                         <div>
-                            <h4 class="text-white font-semibold mb-3 flex items-center gap-2">
+                            <h4 class="dark:text-white text-gray-900 font-semibold mb-3 flex items-center gap-2">
                                 <i class="fa-solid fa-compass text-brand-blue"></i> High-Dimensional Geometry
                             </h4>
-                            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                            <p class="dark:text-gray-300 text-gray-600 text-sm leading-relaxed mb-6">
                                 Modern models convert each token into hundreds or thousands of dimensions (e.g. 1536 dimensions for GPT-4 embeddings). In our simplified interactive 3D/2D space, coordinates signify properties like <span class="text-brand-teal font-medium">Technology vs. Nature</span> and <span class="text-brand-pink font-medium">Concrete vs. Abstract</span>.
                             </p>
 
                             <!-- Interactive sliders for custom vector exploration -->
-                            <div class="bg-gray-900/60 rounded-xl p-4 border border-gray-800 space-y-4 mb-6">
-                                <p class="text-xs font-semibold text-gray-300 font-mono uppercase tracking-wider mb-2">Create a Custom Word Vector:</p>
+                            <div class="dark:bg-gray-900/60 bg-gray-50 rounded-xl p-4 border dark:border-gray-800 border-gray-200 space-y-4 mb-6">
+                                <p class="text-xs font-semibold dark:text-gray-300 text-gray-700 font-mono uppercase tracking-wider mb-2">Create a Custom Word Vector:</p>
                                 
                                 <div>
                                     <div class="flex justify-between text-xs mb-1">
-                                        <span class="text-gray-400">Nature (Low) to Tech (High)</span>
+                                        <span class="dark:text-gray-400 text-gray-500">Nature (Low) to Tech (High)</span>
                                         <span class="text-brand-blue font-mono font-semibold" id="slider-dim1-val">0</span>
                                     </div>
-                                    <input id="slider-dim1" type="range" min="-10" max="10" value="0" class="w-full accent-brand-blue bg-gray-800 rounded-lg appearance-none h-1">
+                                    <input id="slider-dim1" type="range" min="-10" max="10" value="0" class="w-full accent-brand-blue dark:bg-gray-800 bg-gray-200 rounded-lg appearance-none h-1">
                                 </div>
 
                                 <div>
                                     <div class="flex justify-between text-xs mb-1">
-                                        <span class="text-gray-400">Concrete (Low) to Abstract (High)</span>
+                                        <span class="dark:text-gray-400 text-gray-500">Concrete (Low) to Abstract (High)</span>
                                         <span class="text-brand-blue font-mono font-semibold" id="slider-dim2-val">0</span>
                                     </div>
-                                    <input id="slider-dim2" type="range" min="-10" max="10" value="0" class="w-full accent-brand-blue bg-gray-800 rounded-lg appearance-none h-1">
+                                    <input id="slider-dim2" type="range" min="-10" max="10" value="0" class="w-full accent-brand-blue dark:bg-gray-800 bg-gray-200 rounded-lg appearance-none h-1">
                                 </div>
                                 <div class="pt-2 text-center">
                                     <button onclick="findNearestMatch()" class="px-4 py-2 bg-brand-blue text-white rounded-lg text-xs font-semibold hover:bg-blue-600 transition">
@@ -264,28 +276,28 @@
                         </div>
 
                         <!-- Description & Instructions -->
-                        <div class="bg-blue-950/20 border border-blue-900/50 rounded-xl p-4 text-xs text-blue-300">
+                        <div class="dark:bg-blue-950/20 bg-blue-50 border dark:border-blue-900/50 border-blue-200 rounded-xl p-4 text-xs dark:text-blue-300 text-blue-700">
                             <i class="fa-solid fa-lightbulb text-brand-blue mr-2"></i><strong>Vector Math:</strong> Models perform algebra on these numbers. Famous example: 
-                            <code class="block mt-1 bg-brand-dark/60 p-2 rounded font-mono text-brand-teal">King - Man + Woman ≈ Queen</code>
+                            <code class="block mt-1 dark:bg-brand-dark/60 bg-gray-100 p-2 rounded font-mono text-brand-teal">King - Man + Woman ≈ Queen</code>
                         </div>
                     </div>
 
                     <!-- Right: Vector Space Graph Canvas representation -->
-                    <div class="lg:col-span-7 bg-brand-dark/60 rounded-2xl border border-gray-800 p-6 flex flex-col">
-                        <div class="flex items-center justify-between mb-4 border-b border-gray-800 pb-3">
-                            <span class="text-xs text-gray-400 font-mono uppercase tracking-wide">Interactive 2D Semantic Space Visualizer</span>
+                    <div class="lg:col-span-7 dark:bg-brand-dark/60 bg-gray-50/50 rounded-2xl border dark:border-gray-800 border-gray-200 p-6 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 border-b dark:border-gray-800 border-gray-200 pb-3">
+                            <span class="text-xs dark:text-gray-400 text-gray-500 font-mono uppercase tracking-wide">Interactive 2D Semantic Space Visualizer</span>
                             <span class="text-[11px] text-brand-blue bg-brand-blue/10 border border-brand-blue/20 px-2.5 py-0.5 rounded-full">Hover/Click Nodes</span>
                         </div>
 
                         <!-- Simulation Canvas Area -->
-                        <div class="relative w-full aspect-video bg-gray-950 rounded-xl border border-gray-800 flex items-center justify-center overflow-hidden">
+                        <div class="relative w-full aspect-video dark:bg-gray-950 bg-gray-100 rounded-xl border dark:border-gray-800 border-gray-200 flex items-center justify-center overflow-hidden">
                             <!-- Background Axis Lines -->
                             <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                <div class="w-full h-[1px] bg-gray-800/60 relative">
+                                <div class="w-full h-[1px] dark:bg-gray-800/60 bg-gray-300/60 relative">
                                     <span class="absolute right-2 -top-4 text-[9px] text-gray-500 font-mono">Tech →</span>
                                     <span class="absolute left-2 -top-4 text-[9px] text-gray-500 font-mono">← Nature</span>
                                 </div>
-                                <div class="h-full w-[1px] bg-gray-800/60 relative">
+                                <div class="h-full w-[1px] dark:bg-gray-800/60 bg-gray-300/60 relative">
                                     <span class="absolute top-2 left-2 text-[9px] text-gray-500 font-mono">Abstract ↑</span>
                                     <span class="absolute bottom-2 left-2 text-[9px] text-gray-500 font-mono">↓ Concrete</span>
                                 </div>
@@ -297,21 +309,21 @@
                             </div>
 
                             <!-- Selected Node Info popup -->
-                            <div id="node-info-popup" class="absolute bottom-3 left-3 bg-brand-card border border-gray-700/80 p-3 rounded-lg text-xs w-48 shadow-xl hidden">
-                                <h5 id="node-name" class="font-bold text-white mb-0.5">Word</h5>
+                            <div id="node-info-popup" class="absolute bottom-3 left-3 dark:bg-brand-card bg-white border dark:border-gray-700 border-gray-300 p-3 rounded-lg text-xs w-48 shadow-xl hidden">
+                                <h5 id="node-name" class="font-bold dark:text-white text-gray-950 mb-0.5">Word</h5>
                                 <p id="node-vec" class="text-[10px] text-brand-blue font-mono mb-1">[0.2, 0.9]</p>
-                                <p id="node-desc" class="text-gray-400 text-[10px]">Description properties.</p>
+                                <p id="node-desc" class="dark:text-gray-400 text-gray-500 text-[10px]">Description properties.</p>
                             </div>
                         </div>
 
                         <!-- Distance Calculation Display -->
                         <div class="mt-4 grid grid-cols-3 gap-2 text-center">
-                            <div class="bg-gray-900/60 p-2.5 rounded-lg border border-gray-800/80">
-                                <p class="text-[10px] text-gray-400 font-mono uppercase tracking-wide">Calculated Similarity</p>
+                            <div class="dark:bg-gray-900/60 bg-gray-100 p-2.5 rounded-lg border dark:border-gray-800/80 border-gray-200">
+                                <p class="text-[10px] dark:text-gray-400 text-gray-500 font-mono uppercase tracking-wide">Calculated Similarity</p>
                                 <p id="cosine-sim-val" class="text-sm font-semibold text-brand-blue font-mono mt-1">Select 2 dots</p>
                             </div>
-                            <div class="bg-gray-900/60 p-2.5 rounded-lg border border-gray-800/80 col-span-2 text-left">
-                                <p class="text-[10px] text-gray-400 font-mono uppercase tracking-wide">Embedding Vector Projection</p>
+                            <div class="dark:bg-gray-900/60 bg-gray-100 p-2.5 rounded-lg border dark:border-gray-800/80 border-gray-200 col-span-2 text-left">
+                                <p class="text-[10px] dark:text-gray-400 text-gray-500 font-mono uppercase tracking-wide">Embedding Vector Projection</p>
                                 <p id="active-embedding-display" class="text-[11px] font-mono text-brand-teal mt-1 truncate">Click any vector element to inspect...</p>
                             </div>
                         </div>
@@ -322,17 +334,17 @@
 
         <!-- Section 3: Attention -->
         <section id="attention" class="scroll-mt-20 mb-16">
-            <div class="bg-brand-card/75 backdrop-blur-md rounded-3xl border border-gray-800 overflow-hidden glow-teal">
+            <div class="dark:bg-brand-card/75 bg-white backdrop-blur-md rounded-3xl border dark:border-gray-800 border-gray-200 overflow-hidden glow-teal">
                 <!-- Section Header -->
-                <div class="p-6 md:p-8 border-b border-gray-800 bg-gradient-to-r from-brand-teal/10 to-transparent flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="p-6 md:p-8 border-b dark:border-gray-800 border-gray-200 bg-gradient-to-r from-brand-teal/10 to-transparent flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="flex items-start gap-4">
                         <div class="w-12 h-12 rounded-2xl bg-brand-teal/20 flex items-center justify-center text-brand-teal shrink-0">
                             <i class="fa-solid fa-eye text-xl"></i>
                         </div>
                         <div>
                             <span class="text-xs text-brand-teal uppercase tracking-widest font-mono font-bold">Step 3</span>
-                            <h3 class="text-2xl font-bold text-white">Self-Attention Mechanism</h3>
-                            <p class="text-gray-400 text-sm mt-1">Tokens cannot be processed independently. Self-attention allows tokens to look at other tokens in the prompt to gain contextual meaning.</p>
+                            <h3 class="text-2xl font-bold dark:text-white text-gray-900">Self-Attention Mechanism</h3>
+                            <p class="dark:text-gray-400 text-gray-600 text-sm mt-1">Tokens cannot be processed independently. Self-attention allows tokens to look at other tokens in the prompt to gain contextual meaning.</p>
                         </div>
                     </div>
                 </div>
@@ -342,21 +354,21 @@
                     <!-- Left: Attention Explanation & Interactive Toggle -->
                     <div class="lg:col-span-5 flex flex-col justify-between">
                         <div>
-                            <h4 class="text-white font-semibold mb-3 flex items-center gap-2">
+                            <h4 class="dark:text-white text-gray-900 font-semibold mb-3 flex items-center gap-2">
                                 <i class="fa-solid fa-network-wired text-brand-teal"></i> Context is Everything
                             </h4>
-                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                            <p class="dark:text-gray-300 text-gray-600 text-sm leading-relaxed mb-4">
                                 Consider the word <span class="text-brand-pink font-bold">"bank"</span> in:
-                                <br><span class="italic text-gray-400">"The river bank flooded"</span> vs <span class="italic text-gray-400">"The bank keeps my money"</span>.
+                                <br><span class="italic dark:text-gray-400 text-gray-500">"The river bank flooded"</span> vs <span class="italic dark:text-gray-400 text-gray-500">"The bank keeps my money"</span>.
                             </p>
-                            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                            <p class="dark:text-gray-300 text-gray-600 text-sm leading-relaxed mb-6">
                                 Self-attention dynamically scales values based on dot-products of <span class="text-brand-purple font-medium">Queries (Q)</span> and <span class="text-brand-teal font-medium">Keys (K)</span>. In the simulator, select a target word to see which neighboring context words it "attends" to.
                             </p>
 
                             <!-- Scenario Selector -->
                             <div class="space-y-2 mb-6">
                                 <label class="block text-xs font-mono text-brand-teal uppercase tracking-wider mb-1">Pick a Demo Sentence:</label>
-                                <select id="attention-sentence-select" onchange="loadAttentionSentence()" class="w-full bg-gray-900/80 border border-gray-700 rounded-xl px-3 py-2 text-sm text-gray-200 focus:outline-none focus:border-brand-teal">
+                                <select id="attention-sentence-select" onchange="loadAttentionSentence()" class="w-full dark:bg-gray-900/80 bg-white border dark:border-gray-700 border-gray-300 rounded-xl px-3 py-2 text-sm dark:text-gray-200 text-gray-800 focus:outline-none focus:border-brand-teal">
                                     <option value="bank-river">"The mighty river bank had soft clay sand."</option>
                                     <option value="bank-money">"The local credit bank safe was securely locked."</option>
                                     <option value="crane-bird">"The majestic crane flew high over the swamp."</option>
@@ -366,26 +378,26 @@
                         </div>
 
                         <!-- Technical Formula Callout -->
-                        <div class="bg-teal-950/20 border border-teal-900/50 rounded-xl p-4 text-xs text-teal-300 space-y-2">
+                        <div class="dark:bg-teal-950/20 bg-teal-50 border dark:border-teal-900/50 border-teal-200 rounded-xl p-4 text-xs dark:text-teal-300 text-teal-700 space-y-2">
                             <span class="font-semibold block"><i class="fa-solid fa-square-root-variable mr-1.5"></i> Mathematical Equation:</span>
-                            <span class="font-mono block bg-brand-dark/60 p-2 rounded text-center text-[13px] text-brand-teal">
+                            <span class="font-mono block dark:bg-brand-dark/60 bg-white border dark:border-transparent border-gray-200 p-2 rounded text-center text-[13px] text-brand-teal">
                                 Attention(Q,K,V) = softmax( (QK<sup>T</sup>) / √d<sub>k</sub> ) V
                             </span>
-                            <p class="text-[10px] text-gray-400">Query (what I look for) is multiplied by Key (what other words offer) to create an attention score matrix, weighting Value (context output).</p>
+                            <p class="text-[10px] dark:text-gray-400 text-gray-500">Query (what I look for) is multiplied by Key (what other words offer) to create an attention score matrix, weighting Value (context output).</p>
                         </div>
                     </div>
 
                     <!-- Right: Attention Weights Grid Visualization -->
-                    <div class="lg:col-span-7 bg-brand-dark/60 rounded-2xl border border-gray-800 p-6 flex flex-col">
-                        <div class="flex items-center justify-between mb-4 border-b border-gray-800 pb-3">
-                            <span class="text-xs text-gray-400 font-mono uppercase tracking-wide">Interactive Attention Flow Map</span>
+                    <div class="lg:col-span-7 dark:bg-brand-dark/60 bg-gray-50/50 rounded-2xl border dark:border-gray-800 border-gray-200 p-6 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 border-b dark:border-gray-800 border-gray-200 pb-3">
+                            <span class="text-xs dark:text-gray-400 text-gray-500 font-mono uppercase tracking-wide">Interactive Attention Flow Map</span>
                             <span class="text-[11px] text-brand-teal bg-brand-teal/10 border border-brand-teal/20 px-2.5 py-0.5 rounded-full">Click words to shift perspective</span>
                         </div>
 
                         <!-- Words Attention Display -->
                         <div class="flex flex-col gap-6 my-auto py-4">
                             <div>
-                                <p class="text-xs text-gray-400 font-mono mb-3">Focus Token (Query):</p>
+                                <p class="text-xs dark:text-gray-400 text-gray-500 font-mono mb-3">Focus Token (Query):</p>
                                 <div id="query-word-row" class="flex flex-wrap gap-2">
                                     <!-- Populated via JS -->
                                 </div>
@@ -393,14 +405,14 @@
 
                             <!-- Visual Link Connectors representation -->
                             <div class="relative py-2 flex items-center justify-center">
-                                <div class="w-full border-t-2 border-dashed border-gray-800"></div>
-                                <div class="absolute px-3 py-1 bg-gray-900 rounded-full border border-gray-800 text-[10px] text-brand-teal font-mono">
+                                <div class="w-full border-t-2 border-dashed dark:border-gray-800 border-gray-300"></div>
+                                <div class="absolute px-3 py-1 dark:bg-gray-900 bg-white rounded-full border dark:border-gray-800 border-gray-200 text-[10px] text-brand-teal font-mono">
                                     ATTENTION WEIGHT DISTRIBUTION (Softmax)
                                 </div>
                             </div>
 
                             <div>
-                                <p class="text-xs text-gray-400 font-mono mb-3">Attended Context Tokens (Keys/Values):</p>
+                                <p class="text-xs dark:text-gray-400 text-gray-500 font-mono mb-3">Attended Context Tokens (Keys/Values):</p>
                                 <div id="key-word-row" class="flex flex-col gap-2.5">
                                     <!-- Populated via JS -->
                                 </div>
@@ -413,17 +425,17 @@
 
         <!-- Section 4: Prediction -->
         <section id="prediction" class="scroll-mt-20 mb-16">
-            <div class="bg-brand-card/75 backdrop-blur-md rounded-3xl border border-gray-800 overflow-hidden glow-pink">
+            <div class="dark:bg-brand-card/75 bg-white backdrop-blur-md rounded-3xl border dark:border-gray-800 border-gray-200 overflow-hidden glow-pink">
                 <!-- Section Header -->
-                <div class="p-6 md:p-8 border-b border-gray-800 bg-gradient-to-r from-brand-pink/10 to-transparent flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="p-6 md:p-8 border-b dark:border-gray-800 border-gray-200 bg-gradient-to-r from-brand-pink/10 to-transparent flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="flex items-start gap-4">
                         <div class="w-12 h-12 rounded-2xl bg-brand-pink/20 flex items-center justify-center text-brand-pink shrink-0">
                             <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
                         </div>
                         <div>
                             <span class="text-xs text-brand-pink uppercase tracking-widest font-mono font-bold">Step 4</span>
-                            <h3 class="text-2xl font-bold text-white">Next-Token Prediction & Decoders</h3>
-                            <p class="text-gray-400 text-sm mt-1">An LLM is essentially a sophisticated "next-word generator". It calculates probabilities for every word in its vocabulary and samples the next one.</p>
+                            <h3 class="text-2xl font-bold dark:text-white text-gray-900">Next-Token Prediction & Decoders</h3>
+                            <p class="dark:text-gray-400 text-gray-600 text-sm mt-1">An LLM is essentially a sophisticated "next-word generator". It calculates probabilities for every word in its vocabulary and samples the next one.</p>
                         </div>
                     </div>
                 </div>
@@ -433,22 +445,22 @@
                     <!-- Left: Interactive Logits Manipulation -->
                     <div class="lg:col-span-5 flex flex-col justify-between">
                         <div>
-                            <h4 class="text-white font-semibold mb-3 flex items-center gap-2">
+                            <h4 class="dark:text-white text-gray-900 font-semibold mb-3 flex items-center gap-2">
                                 <i class="fa-solid fa-dice text-brand-pink"></i> Probability & Temperature
                             </h4>
-                            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                            <p class="dark:text-gray-300 text-gray-600 text-sm leading-relaxed mb-6">
                                 Adjusting the <span class="text-brand-pink font-semibold">Temperature</span> controls the randomness. 
                                 <br>• <span class="text-brand-teal">Low Temp (e.g. 0.2)</span>: The model becomes highly predictable and always picks the top choice.
                                 <br>• <span class="text-brand-pink">High Temp (e.g. 1.2)</span>: Probabilities flatten out, making outcomes more creative and wild.
                             </p>
 
                             <!-- Temperature Slider -->
-                            <div class="bg-gray-900/60 rounded-xl p-4 border border-gray-800 mb-6">
+                            <div class="dark:bg-gray-900/60 bg-gray-50 rounded-xl p-4 border dark:border-gray-800 border-gray-200 mb-6">
                                 <div class="flex justify-between items-center mb-2">
-                                    <label class="text-xs font-semibold text-gray-300 font-mono uppercase tracking-wider">Hyperparameter: Temperature</label>
+                                    <label class="text-xs font-semibold dark:text-gray-300 text-gray-700 font-mono uppercase tracking-wider">Hyperparameter: Temperature</label>
                                     <span id="temp-val-display" class="text-sm font-mono font-bold text-brand-pink">0.7</span>
                                 </div>
-                                <input id="temp-slider" type="range" min="0.1" max="2.0" step="0.1" value="0.7" oninput="updateTemperature()" class="w-full accent-brand-pink bg-gray-800 rounded-lg appearance-none h-1.5">
+                                <input id="temp-slider" type="range" min="0.1" max="2.0" step="0.1" value="0.7" oninput="updateTemperature()" class="w-full accent-brand-pink dark:bg-gray-800 bg-gray-200 rounded-lg appearance-none h-1.5">
                                 <div class="flex justify-between text-[10px] text-gray-500 mt-2">
                                     <span>Precise & Logical (0.1)</span>
                                     <span>Creative & Wild (2.0)</span>
@@ -458,18 +470,18 @@
 
                         <!-- Prompt Selection -->
                         <div class="space-y-3">
-                            <label class="block text-sm font-semibold text-white">Select a Prompt Context:</label>
+                            <label class="block text-sm font-semibold dark:text-white text-gray-900">Select a Prompt Context:</label>
                             <div class="grid grid-cols-2 gap-2">
-                                <button onclick="selectPredictPrompt('sky')" id="btn-prompt-sky" class="prompt-btn px-3 py-2 text-xs bg-gray-800 border border-gray-700 rounded-xl hover:border-brand-pink text-gray-300 hover:text-white transition text-left">
+                                <button onclick="selectPredictPrompt('sky')" id="btn-prompt-sky" class="prompt-btn px-3 py-2 text-xs dark:bg-gray-800 bg-gray-100 border dark:border-gray-700 border-gray-300 rounded-xl hover:border-brand-pink text-gray-600 dark:text-gray-300 hover:text-brand-pink dark:hover:text-white transition text-left">
                                     "The sky is clear and..."
                                 </button>
-                                <button onclick="selectPredictPrompt('pizza')" id="btn-prompt-pizza" class="prompt-btn px-3 py-2 text-xs bg-gray-800 border border-gray-700 rounded-xl hover:border-brand-pink text-gray-300 hover:text-white transition text-left">
+                                <button onclick="selectPredictPrompt('pizza')" id="btn-prompt-pizza" class="prompt-btn px-3 py-2 text-xs dark:bg-gray-800 bg-gray-100 border dark:border-gray-700 border-gray-300 rounded-xl hover:border-brand-pink text-gray-600 dark:text-gray-300 hover:text-brand-pink dark:hover:text-white transition text-left">
                                     "My favorite food is..."
                                 </button>
-                                <button onclick="selectPredictPrompt('code')" id="btn-prompt-code" class="prompt-btn px-3 py-2 text-xs bg-gray-800 border border-gray-700 rounded-xl hover:border-brand-pink text-gray-300 hover:text-white transition text-left">
+                                <button onclick="selectPredictPrompt('code')" id="btn-prompt-code" class="prompt-btn px-3 py-2 text-xs dark:bg-gray-800 bg-gray-100 border dark:border-gray-700 border-gray-300 rounded-xl hover:border-brand-pink text-gray-600 dark:text-gray-300 hover:text-brand-pink dark:hover:text-white transition text-left">
                                     "To write a program..."
                                 </button>
-                                <button onclick="selectPredictPrompt('cats')" id="btn-prompt-cats" class="prompt-btn px-3 py-2 text-xs bg-gray-800 border border-gray-700 rounded-xl hover:border-brand-pink text-gray-300 hover:text-white transition text-left">
+                                <button onclick="selectPredictPrompt('cats')" id="btn-prompt-cats" class="prompt-btn px-3 py-2 text-xs dark:bg-gray-800 bg-gray-100 border dark:border-gray-700 border-gray-300 rounded-xl hover:border-brand-pink text-gray-600 dark:text-gray-300 hover:text-brand-pink dark:hover:text-white transition text-left">
                                     "Cats love to play with..."
                                 </button>
                             </div>
@@ -477,10 +489,10 @@
                     </div>
 
                     <!-- Right: Prediction Bar Graphs Visual -->
-                    <div class="lg:col-span-7 bg-brand-dark/60 rounded-2xl border border-gray-800 p-6 flex flex-col justify-between">
+                    <div class="lg:col-span-7 dark:bg-brand-dark/60 bg-gray-50/50 rounded-2xl border dark:border-gray-800 border-gray-200 p-6 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between mb-4 border-b border-gray-800 pb-3">
-                                <span class="text-xs text-gray-400 font-mono uppercase tracking-wide">Output Vocabulary Logits</span>
+                            <div class="flex items-center justify-between mb-4 border-b dark:border-gray-800 border-gray-200 pb-3">
+                                <span class="text-xs dark:text-gray-400 text-gray-500 font-mono uppercase tracking-wide">Output Vocabulary Logits</span>
                                 <span class="text-[11px] text-brand-pink bg-brand-pink/10 border border-brand-pink/20 px-2.5 py-0.5 rounded-full">Top Candidates</span>
                             </div>
 
@@ -491,8 +503,8 @@
                         </div>
 
                         <!-- Generation Controls Simulator -->
-                        <div class="pt-4 border-t border-gray-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div class="text-xs text-gray-400">
+                        <div class="pt-4 border-t dark:border-gray-800/80 border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="text-xs dark:text-gray-400 text-gray-500">
                                 Simulated step using real next-word logits math.
                             </div>
                             <div class="flex gap-2">
@@ -507,13 +519,13 @@
         </section>
 
         <!-- Final Overview / Recap Box -->
-        <section class="mt-16 bg-gradient-to-tr from-brand-purple/10 via-brand-blue/10 to-transparent border border-gray-800 rounded-3xl p-8 md:p-12 text-center glow-purple">
-            <h3 class="text-2xl md:text-3xl font-extrabold text-white mb-4">You have mapped the pipeline!</h3>
-            <p class="text-gray-400 text-sm max-w-2xl mx-auto leading-relaxed">
+        <section class="mt-16 bg-gradient-to-tr from-brand-purple/10 via-brand-blue/10 to-transparent border dark:border-gray-800 border-gray-200 rounded-3xl p-8 md:p-12 text-center glow-purple">
+            <h3 class="text-2xl md:text-3xl font-extrabold dark:text-white text-gray-950 mb-4">You have mapped the pipeline!</h3>
+            <p class="dark:text-gray-400 text-gray-600 text-sm max-w-2xl mx-auto leading-relaxed">
                 From breaking strings down to basic <strong>Tokens</strong>, placing them inside a <strong>Vector Space</strong>, looking for context with <strong>Attention</strong> layers, and finally outputting the most mathematically plausible <strong>Prediction</strong>. This is how neural networks communicate.
             </p>
             <div class="flex justify-center gap-3 mt-8">
-                <a href="#tokenization" class="px-4 py-2 bg-gray-900 border border-gray-800 rounded-xl text-xs text-gray-400 hover:text-white hover:border-gray-700 transition">
+                <a href="#tokenization" class="px-4 py-2 dark:bg-gray-900 bg-white border dark:border-gray-800 border-gray-200 rounded-xl text-xs dark:text-gray-400 text-gray-600 dark:hover:text-white hover:text-gray-900 dark:hover:border-gray-700 hover:border-gray-300 transition">
                     Restart Walkthrough
                 </a>
             </div>
@@ -521,14 +533,47 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-gray-900/80 mt-20 py-8 relative z-10 bg-brand-dark/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-gray-500">
+    <footer class="border-t dark:border-gray-900/80 border-gray-200 mt-20 py-8 relative z-10 dark:bg-brand-dark/40 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs dark:text-gray-500 text-gray-400">
             <p>© 2026 LLM Core Architect Simulator. Made for visualization & education purposes.</p>
         </div>
     </footer>
 
     <!-- Interactive Logic Script -->
     <script>
+        // --- Dark/Light Mode Theme Toggle Logic ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeBtnIcon = document.getElementById('theme-toggle-icon');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                themeBtnIcon.className = 'fa-solid fa-moon text-lg';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                themeBtnIcon.className = 'fa-solid fa-sun text-lg';
+                localStorage.setItem('theme', 'dark');
+            }
+            // Trigger a re-render of components that may require theme changes (like the vector space coordinates colors)
+            renderVectorSpace();
+        }
+
+        // Initialize theme based on preference or local storage
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const html = document.documentElement;
+            const themeBtnIcon = document.getElementById('theme-toggle-icon');
+            
+            if (savedTheme === 'light') {
+                html.classList.remove('dark');
+                themeBtnIcon.className = 'fa-solid fa-moon text-lg';
+            } else {
+                html.classList.add('dark');
+                themeBtnIcon.className = 'fa-solid fa-sun text-lg';
+            }
+        }
+
         // --- 1. Tokenization Simulator Engine ---
         const tokenInput = document.getElementById('tok-input');
         const tokCountDisplay = document.getElementById('tok-count');
@@ -554,13 +599,13 @@
 
             // Soft beautiful color spectrum for visual token separation
             const colors = [
-                'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
-                'bg-blue-500/10 text-blue-300 border-blue-500/20',
-                'bg-amber-500/10 text-amber-300 border-amber-500/20',
-                'bg-rose-500/10 text-rose-300 border-rose-500/20',
-                'bg-indigo-500/10 text-indigo-300 border-indigo-500/20',
-                'bg-teal-500/10 text-teal-300 border-teal-500/20',
-                'bg-fuchsia-500/10 text-fuchsia-300 border-fuchsia-500/20'
+                'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border-emerald-500/20',
+                'bg-blue-500/10 text-blue-600 dark:text-blue-300 border-blue-500/20',
+                'bg-amber-500/10 text-amber-600 dark:text-amber-300 border-amber-500/20',
+                'bg-rose-500/10 text-rose-600 dark:text-rose-300 border-rose-500/20',
+                'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border-indigo-500/20',
+                'bg-teal-500/10 text-teal-600 dark:text-teal-300 border-teal-500/20',
+                'bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-300 border-fuchsia-500/20'
             ];
 
             matches.forEach((token, index) => {
@@ -596,7 +641,7 @@
 
                 // ID box mapping
                 const idBox = document.createElement('div');
-                idBox.className = 'px-2 py-1 bg-gray-900 border border-gray-800 rounded text-gray-300 font-mono transition hover:border-brand-purple hover:text-white cursor-pointer';
+                idBox.className = 'px-2 py-1 dark:bg-gray-900 bg-white border dark:border-gray-800 border-gray-200 dark:text-gray-300 text-gray-700 font-mono transition hover:border-brand-purple hover:text-brand-purple cursor-pointer';
                 idBox.textContent = mockId;
                 idBox.setAttribute('title', `Token: "${token}"`);
                 tokIdsContainer.appendChild(idBox);
@@ -649,7 +694,7 @@
                 const leftPercent = ((word.x + 10) / 20) * 80 + 10;
                 const bottomPercent = ((word.y + 10) / 20) * 80 + 10;
 
-                dot.className = `absolute w-4.5 h-4.5 rounded-full cursor-pointer border-2 border-brand-dark hover:scale-125 transition duration-150 transform flex items-center justify-center text-[9px] font-bold text-white shadow-md
+                dot.className = `absolute w-4.5 h-4.5 rounded-full cursor-pointer dark:border-brand-dark border-white border-2 hover:scale-125 transition duration-150 transform flex items-center justify-center text-[9px] font-bold text-white shadow-md
                     ${word.cat === 'tech' ? 'bg-brand-blue shadow-brand-blue/30' : ''}
                     ${word.cat === 'nature' ? 'bg-brand-teal shadow-brand-teal/30' : ''}
                     ${word.cat === 'abstract' ? 'bg-brand-pink shadow-brand-pink/30' : ''}
@@ -659,7 +704,7 @@
 
                 // Quick label under the dot
                 const label = document.createElement('span');
-                label.className = 'absolute -bottom-5 left-1/2 transform -translate-x-1/2 text-[9px] text-gray-400 font-semibold pointer-events-none whitespace-nowrap bg-brand-dark/90 px-1 py-0.5 rounded border border-gray-800';
+                label.className = 'absolute -bottom-5 left-1/2 transform -translate-x-1/2 text-[9px] dark:text-gray-400 text-gray-600 font-semibold pointer-events-none whitespace-nowrap dark:bg-brand-dark/95 bg-white px-1 py-0.5 rounded border dark:border-gray-800 border-gray-200 shadow-sm';
                 label.textContent = word.name;
                 dot.appendChild(label);
 
@@ -698,12 +743,6 @@
                 }
                 selectedNodes.push(word);
             }
-
-            // Redraw highlighting
-            selectedNodes.forEach(node => {
-                // Find element and apply border
-                // Simple re-render is safer
-            });
 
             updateSimilarityMetrics();
         }
@@ -834,8 +873,8 @@
                 const btn = document.createElement('button');
                 btn.className = `px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 border
                     ${isSelected ? 'bg-brand-teal text-brand-dark border-brand-teal font-extrabold scale-105' : ''}
-                    ${!isSelected && isInteractingWord ? 'bg-gray-800 text-teal-300 border-gray-700 hover:border-brand-teal' : ''}
-                    ${!isInteractingWord ? 'bg-gray-900/40 text-gray-500 border-gray-900 cursor-not-allowed' : ''}
+                    ${!isSelected && isInteractingWord ? 'dark:bg-gray-800 bg-white dark:text-teal-300 text-teal-600 dark:border-gray-700 border-gray-300 hover:border-brand-teal hover:text-brand-teal' : ''}
+                    ${!isInteractingWord ? 'dark:bg-gray-900/40 bg-gray-100/40 dark:text-gray-500 text-gray-400 border-transparent cursor-not-allowed' : ''}
                 `;
                 btn.textContent = word;
                 if (isInteractingWord) {
@@ -848,7 +887,6 @@
             });
 
             // Render Attended Weights Row (Values/Keys)
-            // Get attention scores mapping or default to even distribution
             const attentionWeights = data.attention[activeQueryWord] || Array(data.words.length).fill(1 / data.words.length);
 
             data.words.forEach((word, index) => {
@@ -856,11 +894,11 @@
                 const weightPercent = (weight * 100).toFixed(0);
 
                 const container = document.createElement('div');
-                container.className = 'flex items-center gap-4 bg-gray-900/40 px-3.5 py-2.5 rounded-xl border border-gray-800/80';
+                container.className = 'flex items-center gap-4 dark:bg-gray-900/40 bg-white px-3.5 py-2.5 rounded-xl border dark:border-gray-800/80 border-gray-200 shadow-sm';
 
                 // Word details
                 const wordSpan = document.createElement('span');
-                wordSpan.className = 'w-16 text-xs text-white font-bold tracking-wide truncate';
+                wordSpan.className = 'w-16 text-xs dark:text-white text-gray-950 font-bold tracking-wide truncate';
                 wordSpan.textContent = word;
 
                 // Track connection styling based on relevance
@@ -869,7 +907,7 @@
 
                 // Bar meter container
                 const barContainer = document.createElement('div');
-                barContainer.className = 'flex-1 h-3 bg-gray-950 rounded-full overflow-hidden';
+                barContainer.className = 'flex-1 h-3 dark:bg-gray-950 bg-gray-100 rounded-full overflow-hidden';
                 barContainer.innerHTML = `
                     <div class="h-full ${progressColor} rounded-full transition-all duration-500" style="width: ${weightPercent}%"></div>
                 `;
@@ -938,14 +976,14 @@
             activePromptKey = key;
             // Update button styles
             document.querySelectorAll('.prompt-btn').forEach(btn => {
-                btn.classList.remove('border-brand-pink', 'text-white', 'bg-brand-pink/10');
-                btn.classList.add('border-gray-700', 'text-gray-300', 'bg-gray-800');
+                btn.classList.remove('border-brand-pink', 'text-white', 'bg-brand-pink/10', 'bg-brand-pink/5');
+                btn.classList.add('dark:border-gray-700', 'border-gray-300', 'dark:text-gray-300', 'text-gray-600', 'dark:bg-gray-800', 'bg-gray-100');
             });
 
             const activeBtn = document.getElementById(`btn-prompt-${key}`);
             if (activeBtn) {
-                activeBtn.classList.remove('border-gray-700', 'text-gray-300', 'bg-gray-800');
-                activeBtn.classList.add('border-brand-pink', 'text-white', 'bg-brand-pink/10');
+                activeBtn.classList.remove('dark:border-gray-700', 'border-gray-300', 'dark:text-gray-300', 'text-gray-600', 'dark:bg-gray-800', 'bg-gray-100');
+                activeBtn.classList.add('border-brand-pink', 'dark:text-white', 'text-brand-pink', 'dark:bg-brand-pink/10', 'bg-brand-pink/5');
             }
 
             renderPredictionBars();
@@ -961,17 +999,17 @@
         function renderPredictionBars() {
             const data = promptData[activePromptKey];
             const container = document.getElementById('prob-bars-container');
+            if(!container) return;
             container.innerHTML = '';
 
             // Calculate Softmax with Temperature
-            // Logits divided by temperature, exponentials summed up.
             const exponentials = data.vocab.map(v => Math.exp(v.logit / currentTemp));
             const sumExponentials = exponentials.reduce((a, b) => a + b, 0);
             const probabilities = exponentials.map(exp => exp / sumExponentials);
 
             // Add the Prompt display on top of bars
             const promptHeader = document.createElement('p');
-            promptHeader.className = 'text-sm text-gray-300 italic mb-4 font-semibold px-3 py-2 bg-gray-950/60 rounded border border-gray-800';
+            promptHeader.className = 'text-sm dark:text-gray-300 text-gray-700 italic mb-4 font-semibold px-3 py-2 dark:bg-gray-950 bg-white rounded border dark:border-gray-800 border-gray-200 shadow-sm';
             promptHeader.innerHTML = `<span class="text-xs text-brand-pink uppercase tracking-wider font-mono not-italic block mb-0.5">Prompt Context:</span> "${data.prompt}"`;
             container.appendChild(promptHeader);
 
@@ -984,10 +1022,10 @@
 
                 item.innerHTML = `
                     <div class="flex justify-between text-xs font-mono">
-                        <span class="text-white font-bold">"${v.token}"</span>
-                        <span class="text-gray-400">Score: ${v.logit.toFixed(1)} → <strong class="text-brand-pink font-bold">${probPercent}%</strong></span>
+                        <span class="dark:text-white text-gray-950 font-bold">"${v.token}"</span>
+                        <span class="dark:text-gray-400 text-gray-500 font-semibold">Score: ${v.logit.toFixed(1)} → <strong class="text-brand-pink font-bold">${probPercent}%</strong></span>
                     </div>
-                    <div class="h-3 bg-gray-950 rounded-full overflow-hidden border border-gray-900">
+                    <div class="h-3 dark:bg-gray-950 bg-gray-100 rounded-full overflow-hidden border dark:border-gray-900 border-gray-200">
                         <div class="h-full bg-gradient-to-r from-brand-pink via-purple-500 to-brand-blue rounded-full transition-all duration-300" style="width: ${probPercent}%"></div>
                     </div>
                 `;
@@ -1026,13 +1064,13 @@
 
             const toast = document.createElement('div');
             toast.id = 'custom-toast';
-            toast.className = 'fixed bottom-5 right-5 bg-brand-card border border-brand-purple/40 text-white px-5 py-3.5 rounded-2xl shadow-2xl z-50 transition transform translate-y-0 flex items-center gap-3 animate-bounce';
+            toast.className = 'fixed bottom-5 right-5 dark:bg-brand-card bg-white border dark:border-brand-purple/40 border-brand-purple/20 dark:text-white text-gray-950 px-5 py-3.5 rounded-2xl shadow-2xl z-50 transition transform translate-y-0 flex items-center gap-3 animate-bounce';
             toast.innerHTML = `
                 <div class="w-8 h-8 rounded-full bg-brand-purple/20 flex items-center justify-center text-brand-purple shrink-0">
                     <i class="fa-solid fa-bell"></i>
                 </div>
                 <div>
-                    <p class="text-xs font-bold text-gray-300">System Notification</p>
+                    <p class="text-xs font-bold dark:text-gray-400 text-gray-500">System Notification</p>
                     <p class="text-sm font-semibold">${msg}</p>
                 </div>
             `;
@@ -1045,6 +1083,7 @@
 
         // --- Initialize Everything On Load ---
         window.onload = function() {
+            initTheme();
             runTokenization();
             renderVectorSpace();
             loadAttentionSentence();
